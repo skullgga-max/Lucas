@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin levantar la mano - Podcast</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 25%, #1a1a1a 50%, #0f0f0f 75%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Estados de color según la sección - más oscuros */
+        body.header-section {
+            background: linear-gradient(135deg, #000000 0%, #0d0d1a 25%, #1a1a2e 50%, #0f0f1f 75%, #1a1a3a 100%);
+        }
+
+        body.quote-section {
+            background: linear-gradient(135deg, #0a0014 0%, #140028 25%, #1f003d 50%, #2a0052 75%, #330066 100%);
+        }
+
+        body.episodes-section {
+            background: linear-gradient(135deg, #000808 0%, #001010 25%, #001818 50%, #002020 75%, #002828 100%);
+        }
+
+        body.comments-section {
+            background: linear-gradient(135deg, #0a0500 0%, #140a00 25%, #1f0f00 50%, #2a1400 75%, #331a00 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 0 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Logo del podcast */
+        .podcast-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            z-index: 10;
+            animation: logo-float 3s ease-in-out infinite;
+        }
+
+        @keyframes logo-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .podcast-logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.1));
+            animation: logo-rotate 8s linear infinite;
+        }
+
+        @keyframes logo-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Navigation */
+        .nav-section {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-btn:hover::before {
+            left: 0;
+        }
+
+        .nav-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .background-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-chapter {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: 600;
+            opacity: 0.2;
+            white-space: nowrap;
+        }
+
+        .floating-chapter:nth-child(1) {
+            top: 10%;
+            left: -200px;
+            animation: move-right 20s linear infinite;
+            color: #ff6b6b;
+        }
+
+        .floating-chapter:nth-child(2) {
+            top: 25%;
+            left: -250px;
+            animation: move-right 25s linear infinite;
+            animation-delay: 3s;
+            color: #4ecdc4;
+        }
+
+        .floating-chapter:nth-child(3) {
+            top: 40%;
+            left: -180px;
+            animation: move-right 22s linear infinite;
+            animation-delay: 6s;
+            color: #45b7d1;
+        }
+
+        .floating-chapter:nth-child(4) {
+            top: 55%;
+            left: -220px;
+            animation: move-right 28s linear infinite;
+            animation-delay: 9s;
+            color: #f9ca24;
+        }
+
+        .floating-chapter:nth-child(5) {
+            top: 70%;
+            left: -190px;
+            animation: move-right 24s linear infinite;
+            animation-delay: 12s;
+            color: #6c5ce7;
+        }
+
+        .floating-chapter:nth-child(6) {
+            top: 15%;
+            right: -200px;
+            animation: move-left 26s linear infinite;
+            animation-delay: 2s;
+            color: #ff6b6b;
+        }
+
+        .floating-chapter:nth-child(7) {
+            top: 35%;
+            right: -230px;
+            animation: move-left 21s linear infinite;
+            animation-delay: 5s;
+            color: #4ecdc4;
+        }
+
+        .floating-chapter:nth-child(8) {
+            top: 60%;
+            right: -210px;
+            animation: move-left 23s linear infinite;
+            animation-delay: 8s;
+            color: #45b7d1;
+        }
+
+        @keyframes move-right {
+            0% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.1;
+            }
+            95% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 300px));
+                opacity: 0;
+            }
+        }
+
+        @keyframes move-left {
+            0% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.1;
+            }
+            95% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateX(calc(-100vw - 300px));
+                opacity: 0;
+            }
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, rgba(78, 205, 196, 0.05) 50%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 5;
+            letter-spacing: -1px;
+            animation: gradient-shift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            font-weight: 300;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Frase del día */
+        .quote-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(78, 205, 196, 0.1); }
+            100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 107, 0.2); }
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(255, 107, 107, 0.15);
+            font-family: Georgia, serif;
+            animation: quote-float 4s ease-in-out infinite;
+        }
+
+        @keyframes quote-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            color: #e0e0e0;
+            animation: text-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-glow {
+            0% { text-shadow: 0 0 5px rgba(78, 205, 196, 0.3); }
+            100% { text-shadow: 0 0 10px rgba(255, 107, 107, 0.5); }
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #ff6b6b;
+            font-weight: 600;
+            animation: author-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes author-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Episodios */
+        .episodes-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite, title-float 3s ease-in-out infinite;
+        }
+
+        @keyframes title-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .episode-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: card-float 4s ease-in-out infinite;
+        }
+
+        .episode-card:nth-child(1) { animation-delay: 0s; }
+        .episode-card:nth-child(2) { animation-delay: 0.5s; }
+        .episode-card:nth-child(3) { animation-delay: 1s; }
+        .episode-card:nth-child(4) { animation-delay: 1.5s; }
+        .episode-card:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes card-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .episode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 200% 200%;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            animation: border-gradient 3s ease-in-out infinite;
+        }
+
+        @keyframes border-gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .episode-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.3);
+            border-color: rgba(255, 107, 107, 0.3);
+            animation: card-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes card-glow {
+            0% { box-shadow: 0 15px 40px rgba(255, 107, 107, 0.3); }
+            100% { box-shadow: 0 15px 50px rgba(78, 205, 196, 0.5); }
+        }
+
+        .episode-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .episode-number {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 200% 200%;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            animation: badge-shift 3s ease-in-out infinite;
+        }
+
+        @keyframes badge-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .episode-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .episode-card:hover .episode-title {
+            color: #4ecdc4;
+            transform: translateX(5px);
+        }
+
+        .episode-description {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .episode-card:hover .episode-description {
+            color: #e0e0e0;
+        }
+
+        .episode-date {
+            font-size: 0.9rem;
+            color: #f9ca24;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: date-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes date-pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Audio Player */
+        .audio-player {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 200% 200%;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            animation: btn-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes btn-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.5);
+            animation: btn-spin 0.5s ease-in-out;
+        }
+
+        @keyframes btn-spin {
+            0% { transform: scale(1.1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(360deg); }
+        }
+
+        .time-display {
+            font-size: 0.9rem;
+            color: #4ecdc4;
+            min-width: 100px;
+            animation: time-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes time-glow {
+            0% { text-shadow: 0 0 5px rgba(78, 205, 196, 0.5); }
+            100% { text-shadow: 0 0 10px rgba(78, 205, 196, 0.8); }
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+            animation: bar-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes bar-glow {
+            0% { box-shadow: 0 0 5px rgba(69, 183, 209, 0.3); }
+            100% { box-shadow: 0 0 10px rgba(69, 183, 209, 0.6); }
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 200% 200%;
+            width: 0%;
+            transition: width 0.1s ease;
+            animation: progress-gradient 2s ease-in-out infinite;
+        }
+
+        @keyframes progress-gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            width: 60px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            animation: thumb-pulse 1s ease-in-out infinite;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            animation: thumb-pulse 1s ease-in-out infinite;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            animation: thumb-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes thumb-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Comentarios flotantes */
+        .comments-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .floating-comment {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 250px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            white-space: normal;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #4ecdc4;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+        }
+
+        .comment-text {
+            color: #e0e0e0;
+            line-height: 1.4;
+        }
+
+        .comment-rating {
+            color: #f9ca24;
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        .floating-comment:nth-child(1) {
+            top: 15%;
+            left: -300px;
+            animation: move-right 35s linear infinite;
+            animation-delay: 0s;
+        }
+
+        .floating-comment:nth-child(2) {
+            top: 30%;
+            left: -280px;
+            animation: move-right 40s linear infinite;
+            animation-delay: 5s;
+        }
+
+        .floating-comment:nth-child(3) {
+            top: 45%;
+            left: -320px;
+            animation: move-right 38s linear infinite;
+            animation-delay: 10s;
+        }
+
+        .floating-comment:nth-child(4) {
+            top: 60%;
+            left: -290px;
+            animation: move-right 42s linear infinite;
+            animation-delay: 15s;
+        }
+
+        .floating-comment:nth-child(5) {
+            top: 75%;
+            left: -310px;
+            animation: move-right 36s linear infinite;
+            animation-delay: 20s;
+        }
+
+        .floating-comment:nth-child(6) {
+            top: 20%;
+            right: -300px;
+            animation: move-left 37s linear infinite;
+            animation-delay: 3s;
+        }
+
+        .floating-comment:nth-child(7) {
+            top: 35%;
+            right: -280px;
+            animation: move-left 39s linear infinite;
+            animation-delay: 8s;
+        }
+
+        .floating-comment:nth-child(8) {
+            top: 50%;
+            right: -320px;
+            animation: move-left 41s linear infinite;
+            animation-delay: 13s;
+        }
+
+        .floating-comment:nth-child(9) {
+            top: 65%;
+            right: -290px;
+            animation: move-left 35s linear infinite;
+            animation-delay: 18s;
+        }
+
+        .floating-comment:nth-child(10) {
+            top: 80%;
+            right: -310px;
+            animation: move-left 43s linear infinite;
+            animation-delay: 23s;
+        }
+
+        /* Sección de comentarios de usuarios */
+        .user-comments-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(26, 26, 46, 0.3) 50%, rgba(22, 33, 62, 0.5) 100%);
+            position: relative;
+        }
+
+        .comments-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite, title-float 3s ease-in-out infinite;
+        }
+
+        .comments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .user-comment-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: card-float 4s ease-in-out infinite;
+        }
+
+        .user-comment-card:nth-child(1) { animation-delay: 0s; }
+        .user-comment-card:nth-child(2) { animation-delay: 0.5s; }
+        .user-comment-card:nth-child(3) { animation-delay: 1s; }
+        .user-comment-card:nth-child(4) { animation-delay: 1.5s; }
+        .user-comment-card:nth-child(5) { animation-delay: 2s; }
+        .user-comment-card:nth-child(6) { animation-delay: 2.5s; }
+
+        .user-comment-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.3);
+            border-color: rgba(255, 107, 107, 0.3);
+            animation: card-glow 2s ease-in-out infinite alternate;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: avatar-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes avatar-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: #4ecdc4;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .comment-date {
+            font-size: 0.8rem;
+            color: #b0b0b0;
+        }
+
+        .comment-rating {
+            color: #f9ca24;
+            font-size: 1rem;
+        }
+
+        .comment-content {
+            margin-bottom: 15px;
+        }
+
+        .comment-content p {
+            color: #e0e0e0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .like-btn, .reply-btn {
+            color: #b0b0b0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .like-btn:hover {
+            color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .reply-btn:hover {
+            color: #4ecdc4;
+            transform: translateX(5px);
+        }
+
+        /* Formulario de comentarios */
+        .add-comment-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .add-comment-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .name-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .name-input::placeholder {
+            color: #b0b0b0;
+        }
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e0e0e0;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            opacity: 0.3;
+        }
+
+        .star:hover,
+        .star.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .comment-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .comment-textarea::placeholder {
+            color: #b0b0b0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .char-count {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #b0b0b0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4ecdc4;
+            margin-bottom: 5px;
+            animation: name-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes name-glow {
+            0% { text-shadow: 0 0 5px rgba(78, 205, 196, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(78, 205, 196, 0.8); }
+        }
+
+        .social-link {
+            width: auto;
+            min-width: 180px;
+            height: auto;
+            min-height: 50px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            padding: 12px 16px;
+            position: relative;
+            overflow: hidden;
+            gap: 8px;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(45deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #f9ca24 75%, #6c5ce7 100%);
+            color: white;
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.5);
+            animation: social-spin 0.5s ease-in-out;
+        }
+
+        @keyframes social-spin {
+            0% { transform: translateY(-5px) rotate(0deg); }
+            100% { transform: translateY(-5px) rotate(360deg); }
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .episodes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="comments-section">
+        <div class="floating-comment">
+            <div class="comment-author">Alex_Mendoza</div>
+            <div class="comment-text">¡Me encanta este podcast! Los temas son super interesantes y la química entre los hosts es increíble.</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Sofia_Ramirez</div>
+            <div class="comment-text">El capítulo de las rateadas me hizo reír por horas. ¡Totalmente recomendado!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Carlos_Garcia</div>
+            <div class="comment-text">Desde que descubrí este podcast, no me pierdo ningún episodio. ¡Los mejores!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Maria_Lopez</div>
+            <div class="comment-text">La historia de su amistad es conmovedora. Me identifico mucho con ustedes.</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Diego_Martinez</div>
+            <div class="comment-text">¡Qué buen humor! Cada episodio me saca una carcajada. Sigan así.</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Laura_Hernandez</div>
+            <div class="comment-text">El episodio del desastre después de turismo es épico. ¡No paraba de reír!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Roberto Silva</div>
+            <div class="comment-text">Me encanta lo naturales que son. Se siente como escuchar a mis amigos.</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Ana_Torres</div>
+            <div class="comment-text">La rateada fallida es mi episodio favorito. ¡Pura comedia real!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Fernando_Castro</div>
+            <div class="comment-text">Este podcast me ha acompañado en mis peores días. ¡Gracias por existir!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="floating-comment">
+            <div class="comment-author">Patricia_Morales</div>
+            <div class="comment-text">Cada episodio es mejor que el anterior. ¡Tienen un talento increíble!</div>
+            <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="background-text">
+            <div class="floating-chapter">Capítulo 1: Nuestra amistad</div>
+            <div class="floating-chapter">Capítulo 2: Las tareas olvidadas</div>
+            <div class="floating-chapter">Capítulo 1: De mal en peor</div>
+            <div class="floating-chapter">Capítulo 1: Las rateadas</div>
+            <div class="floating-chapter">Capítulo 2: La rateada fallida</div>
+            <div class="floating-chapter">El comienzo</div>
+            <div class="floating-chapter">Desastre después de turismo</div>
+            <div class="floating-chapter">Nadie respeta el liceo</div>
+        </div>
+        
+        <!-- Logo del podcast relacionado con el nombre -->
+        <div class="podcast-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Mano levantada con estilo de podcast -->
+                <g transform="translate(50, 50)">
+                    <!-- Círculo de fondo -->
+                    <circle cx="0" cy="0" r="40" fill="none" stroke="#4ecdc4" stroke-width="2" opacity="0.3"/>
+                    
+                    <!-- Micrófono central -->
+                    <rect x="-8" y="-20" width="16" height="30" rx="8" fill="#ff6b6b" opacity="0.8"/>
+                    <rect x="-12" y="-24" width="24" height="8" rx="4" fill="#ff6b6b"/>
+                    
+                    <!-- Ondas de sonido -->
+                    <path d="M -20,-10 Q -25,-15 -20,-20" fill="none" stroke="#4ecdc4" stroke-width="2" opacity="0.6"/>
+                    <path d="M 20,-10 Q 25,-15 20,-20" fill="none" stroke="#4ecdc4" stroke-width="2" opacity="0.6"/>
+                    <path d="M -25,-5 Q -32,-10 -25,-15" fill="none" stroke="#45b7d1" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M 25,-5 Q 32,-10 25,-15" fill="none" stroke="#45b7d1" stroke-width="1.5" opacity="0.5"/>
+                    
+                    <!-- Mano levantada estilizada -->
+                    <path d="M -15,10 C -15,10 -15,25 -15,28 C -15,31 -13,33 -11,33 C -9,33 -8,32 -8,30 L -8,25 C -8,22 -6,20 -4,20 C -2,20 -1,21 -1,22 L -1,18 C -1,15 1,13 3,13 C 5,13 6,14 6,16 L 6,25 C 6,28 4,30 2,30 C 0,30 -2,28 -2,26 L -2,20 C -2,17 -4,15 -6,15 C -8,15 -9,16 -9,18 L -9,23 C -9,26 -11,28 -13,28 C -15,28 -17,26 -17,23 L -17,10 Z" 
+                          fill="none" 
+                          stroke="#e0e0e0" 
+                          stroke-width="2" 
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          opacity="0.7"/>
+                    
+                    <!-- Línea tachada -->
+                    <line x1="-30" y1="-30" x2="30" y2="30" 
+                          stroke="#ff4444" 
+                          stroke-width="3" 
+                          stroke-linecap="round"
+                          opacity="0.8"/>
+                </g>
+            </svg>
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="nav-section">
+            <a href="#inicio" class="nav-btn">Inicio</a>
+            <a href="#comentarios" class="nav-btn">Comentarios</a>
+            <a href="#comentar" class="nav-btn">Comenta</a>
+            <a href="#redes" class="nav-btn">Nuestras redes</a>
+        </nav>
+        
+        <div class="container">
+            <h1>Sin levantar la mano</h1>
+            <p class="subtitle">El podcast donde contamos nuestras aventuras del liceo, con toda la intensidad y los momentos inolvidables. Historias reales que solo pasan entre paredes de aula.</p>
+        </div>
+    </header>
+
+    <section id="inicio" class="quote-section">
+        <div class="container">
+            <div class="quote-card">
+                <p class="quote-text">La libertad no es hacer lo que quieres, sino querer lo que haces. Cada día es una oportunidad para escribir tu propia historia.</p>
+                <p class="quote-author">— Reflexión del día</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="episodes-section">
+        <div class="container">
+            <h2 class="section-title">El comienzo</h2>
+            
+            <div class="episodes-grid">
+                <article class="episode-card">
+                    <span class="episode-number">Capitulo 1</span>
+                    <h3 class="episode-title">Nuestra amistad</h3>
+                    <p class="episode-description">Los inicios de una amistad inesperada que cambiaría todo. Conoce cómo empezó esta loca aventura entre amigos.</p>
+                    <p class="episode-date">15 de marzo, 2025</p>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-btn">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 35:42</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">Capitulo 2</span>
+                    <h3 class="episode-title">Las tareas olvidadas</h3>
+                    <p class="episode-description">Cuando la procrastinación se convierte en arte. Relatos de esas tareas que nunca hicimos y las consecuencias inesperadas.</p>
+                    <p class="episode-date">10 de marzo, 2025</p>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-btn">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 28:15</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <h2 class="section-title">Desastre despues de turismo</h2>
+            
+            <div class="episodes-grid">
+                <article class="episode-card">
+                    <span class="episode-number">Capitulo 1</span>
+                    <h3 class="episode-title">De mal en peor</h3>
+                    <p class="episode-description">Despues de turismo todo fue mal. Lo que empezó como un viaje turístico inolvidable terminó en una cadena de desastres cómicos. Acompáñanos en esta aventura llena de imprevistos.</p>
+                    <p class="episode-date">5 de marzo, 2025</p>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-btn">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <h2 class="section-title">Nadie respeta el liceo</h2>
+            
+            <div class="episodes-grid">
+                <article class="episode-card">
+                    <span class="episode-number">Capitulo 1</span>
+                    <h3 class="episode-title">Las rateadas</h3>
+                    <p class="episode-description">El arte de escaparse del liceo y las increíbles historias que vivimos. Cada ausencia es una aventura nueva y peligrosa.</p>
+                    <p class="episode-date">28 de febrero, 2025</p>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-btn">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">Capitulo 2</span>
+                    <h3 class="episode-title">La rateada fallida</h3>
+                    <p class="episode-description">Cuando el plan perfecto sale mal y terminamos en la peor situación posible. Una lección sobre por qué nunca deberíamos intentarlo de nuevo.</p>
+                    <p class="episode-date">21 de febrero, 2025</p>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-btn">▶</button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" class="volume-slider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer id="redes">
+        <div class="container">
+            <div class="social-links">
+                <div class="social-profile">
+                    <div class="profile-name">Lucas</div>
+                    <a href="https://www.tiktok.com/@fuetuculpa39?lang=es-419" target="_blank" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.72a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14v-3.5a6.29 6.29 0 0 0-1-.05A6.48 6.48 0 0 0 5.83 19a6.48 6.48 0 0 0 10.36-12.65v-.05a4.83 4.83 0 0 1 3.77-4.25V2h3.45v.44a4.83 4.83 0 0 1 3.77 4.25v.05A6.48 6.48 0 0 0 19.59 6.69z"/>
+                        </svg>
+                        @fuetuculpa39
+                    </a>
+                </div>
+                <div class="social-profile">
+                    <div class="profile-name">Santino</div>
+                    <a href="https://www.tiktok.com/@sannfer_06" target="_blank" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.72a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14v-3.5a6.29 6.29 0 0 0-1-.05A6.48 6.48 0 0 0 5.83 19a6.48 6.48 0 0 0 10.36-12.65v-.05a4.83 4.83 0 0 1 3.77-4.25V2h3.45v.44a4.83 4.83 0 0 1 3.77 4.25v.05A6.48 6.48 0 0 0 19.59 6.69z"/>
+                        </svg>
+                        @sannfer_06
+                    </a>
+                </div>
+            </div>
+            <p>&copy; 2026 Sin levantar la mano. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <section id="comentarios" class="user-comments-section">
+        <div class="container">
+            <h2 class="comments-title">Comentarios de los usuarios</h2>
+            
+            <div class="comments-grid">
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <div class="user-name">Alex_Mendoza</div>
+                            <div class="comment-date">Hace 2 horas</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>¡Me encanta este podcast! Los temas son super interesantes y la química entre los hosts es increíble. Me recuerda a cuando éramos jóvenes y nos escapábamos del liceo jaja</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 23</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Sofia_Ramirez</div>
+                            <div class="comment-date">Hace 5 horas</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>El capítulo de las rateadas me hizo reír por horas. ¡Totalmente recomendado! Me acordé de mis propias aventuras escolares. ¡Qué tiempos aquellos!</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 45</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👨</div>
+                        <div class="user-info">
+                            <div class="user-name">Carlos_Garcia</div>
+                            <div class="comment-date">Ayer</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>Desde que descubrí este podcast, no me pierdo ningún episodio. ¡Los mejores! Escucho mientras voy en el bus y la gente me mira por reírme solo 😂</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 67</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Maria_Lopez</div>
+                            <div class="comment-date">Hace 2 días</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>La historia de su amistad es conmovedora. Me identifico mucho con ustedes. Tengo unos amigos igual de locos y nos pasa exactamente lo mismo</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 89</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👦</div>
+                        <div class="user-info">
+                            <div class="user-name">Diego_Martinez</div>
+                            <div class="comment-date">Hace 3 días</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>¡Qué buen humor! Cada episodio me saca una carcajada. Sigan así. Mi novia me dice que parezco loco escuchándolos pero no puedo evitarlo</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 34</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Laura_Hernandez</div>
+                            <div class="comment-date">Hace 4 días</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>El episodio del desastre después de turismo es épico. ¡No paraba de reír! Me pasó algo similar en Cancún la semana pasada 🤣</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 56</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👨</div>
+                        <div class="user-info">
+                            <div class="user-name">Roberto Silva</div>
+                            <div class="comment-date">La semana pasada</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>Me encanta lo naturales que son. Se siente como escuchar a mis amigos. Hasta les perdono que a veces se desvíen del tema jaja</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 78</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Ana_Torres</div>
+                            <div class="comment-date">Hace una semana</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>La rateada fallida es mi episodio favorito. ¡Pura comedia real! Les juro que me pasó exactamente lo mismo en el colegio, qué vergüenza ajena 😂</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 92</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👨</div>
+                        <div class="user-info">
+                            <div class="user-name">Fernando_Castro</div>
+                            <div class="comment-date">Hace 10 días</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>Este podcast me ha acompañado en mis peores días. ¡Gracias por existir! Cuando estoy estresado en el trabajo, me pongo un episodio y todo mejora</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 124</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Patricia_Morales</div>
+                            <div class="comment-date">Hace 2 semanas</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>Cada episodio es mejor que el anterior. ¡Tienen un talento increíble! Ya les recomendé a todos mis amigos y ahora somos un club de fans 🙌</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 156</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👦</div>
+                        <div class="user-info">
+                            <div class="user-name">Javier_Perez</div>
+                            <div class="comment-date">Hace 3 semanas</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>¡Qué crack! Escucho el podcast mientras hago ejercicio y el tiempo vuela. Ya hasta he bajado 5 kilos gracias a ustedes jaja</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 43</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+
+                <div class="user-comment-card">
+                    <div class="comment-header">
+                        <div class="user-avatar">👩</div>
+                        <div class="user-info">
+                            <div class="user-name">Valentina_Diaz</div>
+                            <div class="comment-date">El mes pasado</div>
+                        </div>
+                        <div class="comment-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="comment-content">
+                        <p>Los escucho con mi hermano y nos morimos de la risa. Ya tenemos nuestros chistes internos basados en sus episodios. ¡Sigan así!</p>
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-btn">👍 67</span>
+                        <span class="reply-btn">Responder</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario para agregar comentarios -->
+            <div id="comentar" class="add-comment-section">
+                <h3 class="add-comment-title">Deja tu comentario</h3>
+                <div class="comment-form">
+                    <div class="form-row">
+                        <input type="text" id="userName" placeholder="Tu nombre" class="name-input" maxlength="30">
+                        <div class="rating-input">
+                            <span>Calificación:</span>
+                            <div class="star-rating">
+                                <span class="star" data-rating="1">⭐</span>
+                                <span class="star" data-rating="2">⭐</span>
+                                <span class="star" data-rating="3">⭐</span>
+                                <span class="star" data-rating="4">⭐</span>
+                                <span class="star" data-rating="5">⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="userComment" placeholder="¿Qué te parece el podcast? Cuéntanos tu experiencia..." class="comment-textarea" maxlength="300"></textarea>
+                    <div class="form-actions">
+                        <span class="char-count">0 / 300 caracteres</span>
+                        <button id="submitComment" class="submit-btn">Publicar comentario</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="redes">
+        <div class="container">
+            <div class="social-links">
+                <div class="social-profile">
+                    <div class="profile-name">Lucas</div>
+                    <a href="https://www.tiktok.com/@fuetuculpa39?lang=es-419" target="_blank" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.72a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14v-3.5a6.29 6.29 0 0 0-1-.05A6.48 6.48 0 0 0 5.83 19a6.48 6.48 0 0 0 10.36-12.65v-.05a4.83 4.83 0 0 1 3.77-4.25V2h3.45v.44a4.83 4.83 0 0 1 3.77 4.25v.05A6.48 6.48 0 0 0 19.59 6.69z"/>
+                        </svg>
+                        @fuetuculpa39
+                    </a>
+                </div>
+                <div class="social-profile">
+                    <div class="profile-name">Santino</div>
+                    <a href="https://www.tiktok.com/@sannfer_06" target="_blank" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.72a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.14v-3.5a6.29 6.29 0 0 0-1-.05A6.48 6.48 0 0 0 5.83 19a6.48 6.48 0 0 0 10.36-12.65v-.05a4.83 4.83 0 0 1 3.77-4.25V2h3.45v.44a4.83 4.83 0 0 1 3.77 4.25v.05A6.48 6.48 0 0 0 19.59 6.69z"/>
+                        </svg>
+                        @sannfer_06
+                    </a>
+                </div>
+            </div>
+            <p>&copy; 2026 Sin levantar la mano. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Audio player functionality - versión original sin audio real
+        document.addEventListener('DOMContentLoaded', function() {
+            const playButtons = document.querySelectorAll('.play-btn');
+            const progressBars = document.querySelectorAll('.progress');
+            const timeDisplays = document.querySelectorAll('.time-display');
+            
+            let currentAudio = null;
+            let currentButton = null;
+            let currentProgress = null;
+            let currentTimeDisplay = null;
+            
+            playButtons.forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    // Detener cualquier audio actual
+                    if (currentAudio && currentAudio !== null) {
+                        currentAudio.pause();
+                        if (currentButton) currentButton.textContent = '▶';
+                    }
+                    
+                    // Toggle play/pause para este episodio
+                    if (button.textContent === '▶') {
+                        // Simular reproducción (sin audio real)
+                        button.textContent = '⏸';
+                        currentButton = button;
+                        currentProgress = progressBars[index];
+                        currentTimeDisplay = timeDisplays[index];
+                        
+                        // Simular progreso
+                        simulateProgress(index);
+                    } else {
+                        button.textContent = '▶';
+                        currentButton = null;
+                        currentProgress = null;
+                        currentTimeDisplay = null;
+                    }
+                });
+            });
+            
+            // Progress bar click functionality
+            document.querySelectorAll('.progress-bar').forEach((bar, index) => {
+                bar.addEventListener('click', function(e) {
+                    const rect = bar.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const width = rect.width;
+                    const percentage = (x / width) * 100;
+                    progressBars[index].style.width = percentage + '%';
+                });
+            });
+        });
+        
+        // Funcionalidad del formulario de comentarios
+        let selectedRating = 0;
+        
+        // Cargar comentarios guardados al iniciar
+        function loadSavedComments() {
+            const savedComments = localStorage.getItem('podcastComments');
+            if (savedComments) {
+                const comments = JSON.parse(savedComments);
+                const commentsGrid = document.querySelector('.comments-grid');
+                
+                // Limpiar comentarios existentes
+                commentsGrid.innerHTML = '';
+                
+                comments.forEach(comment => {
+                    addCommentToGrid(comment);
+                });
+            }
+        }
+        
+        // Guardar comentarios en localStorage
+        function saveComments() {
+            const comments = [];
+            document.querySelectorAll('.user-comment-card').forEach(card => {
+                const name = card.querySelector('.user-name').textContent;
+                const date = card.querySelector('.comment-date').textContent;
+                const rating = card.querySelector('.comment-rating').textContent;
+                const content = card.querySelector('.comment-content p').textContent;
+                const likes = parseInt(card.querySelector('.like-btn').textContent.match(/\d+/)[0]);
+                const avatar = card.querySelector('.user-avatar').textContent;
+                
+                comments.push({ name, date, rating, content, likes, avatar });
+            });
+            
+            localStorage.setItem('podcastComments', JSON.stringify(comments));
+            console.log('Comentarios guardados:', comments.length);
+        }
+        
+        // Agregar comentario al grid
+        function addCommentToGrid(commentData) {
+            const commentsGrid = document.querySelector('.comments-grid');
+            const newComment = document.createElement('div');
+            newComment.className = 'user-comment-card';
+            newComment.style.animation = 'slideInUp 0.5s ease-out';
+            
+            // Generar ID único para el comentario
+            const commentId = 'comment-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+            newComment.setAttribute('data-comment-id', commentId);
+            
+            newComment.innerHTML = `
+                <div class="comment-header">
+                    <div class="user-avatar">${commentData.avatar}</div>
+                    <div class="user-info">
+                        <div class="user-name">${commentData.name}</div>
+                        <div class="comment-date">${commentData.date}</div>
+                    </div>
+                    <div class="comment-rating">${commentData.rating}</div>
+                </div>
+                <div class="comment-content">
+                    <p>${commentData.content}</p>
+                </div>
+                <div class="comment-actions">
+                    <span class="like-btn" data-liked="false">👍 ${commentData.likes}</span>
+                    <span class="reply-btn">Responder</span>
+                </div>
+            `;
+            
+            // Insertar al principio del grid
+            commentsGrid.insertBefore(newComment, commentsGrid.firstChild);
+            
+            // Agregar funcionalidad de like al nuevo comentario
+            const likeBtn = newComment.querySelector('.like-btn');
+            let likes = commentData.likes;
+            let isLiked = false;
+            
+            // Verificar si ya se le dio like a este comentario (desde localStorage)
+            const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+            if (likedComments[commentId]) {
+                isLiked = true;
+                likeBtn.setAttribute('data-liked', 'true');
+                likeBtn.style.color = '#ff6b6b';
+            }
+            
+            likeBtn.addEventListener('click', function() {
+                if (!isLiked) {
+                    // Dar like
+                    likes++;
+                    isLiked = true;
+                    this.setAttribute('data-liked', 'true');
+                    this.style.color = '#ff6b6b';
+                    this.style.transform = 'scale(1.1)';
+                    
+                    // Guardar que se le dio like
+                    const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+                    likedComments[commentId] = true;
+                    localStorage.setItem('likedComments', JSON.stringify(likedComments));
+                } else {
+                    // Quitar like
+                    likes--;
+                    isLiked = false;
+                    this.setAttribute('data-liked', 'false');
+                    this.style.color = '#b0b0b0';
+                    this.style.transform = 'scale(0.9)';
+                    
+                    // Eliminar del registro de likes
+                    const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+                    delete likedComments[commentId];
+                    localStorage.setItem('likedComments', JSON.stringify(likedComments));
+                }
+                
+                this.textContent = `👍 ${likes}`;
+                
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+                
+                // Guardar cambios en localStorage
+                saveComments();
+            });
+        }
+        
+        // Sistema de calificación con estrellas
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                updateStars();
+            });
+            
+            star.addEventListener('mouseenter', function() {
+                const hoverRating = parseInt(this.dataset.rating);
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < hoverRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        document.querySelector('.star-rating').addEventListener('mouseleave', updateStars);
+        
+        function updateStars() {
+            document.querySelectorAll('.star').forEach((star, index) => {
+                if (index < selectedRating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        // Contador de caracteres
+        const commentTextarea = document.getElementById('userComment');
+        const charCount = document.querySelector('.char-count');
+        
+        commentTextarea.addEventListener('input', function() {
+            const currentLength = this.value.length;
+            charCount.textContent = `${currentLength} / 300 caracteres`;
+            
+            if (currentLength > 250) {
+                charCount.style.color = '#ff6b6b';
+            } else {
+                charCount.style.color = '#b0b0b0';
+            }
+        });
+        
+        // Envío del formulario
+        document.getElementById('submitComment').addEventListener('click', function() {
+            const userName = document.getElementById('userName').value.trim();
+            const userComment = document.getElementById('userComment').value.trim();
+            
+            // Validaciones
+            if (!userName) {
+                showMessage('Por favor, ingresa tu nombre');
+                return;
+            }
+            
+            if (!userComment) {
+                showMessage('Por favor, escribe un comentario');
+                return;
+            }
+            
+            if (selectedRating === 0) {
+                showMessage('Por favor, selecciona una calificación');
+                return;
+            }
+            
+            // Crear nuevo comentario
+            const newCommentData = {
+                name: userName,
+                content: userComment,
+                rating: '⭐'.repeat(selectedRating),
+                date: 'Ahora mismo',
+                likes: 0,
+                avatar: ['👤', '👩', '👨', '👦', '👧'][Math.floor(Math.random() * 5)]
+            };
+            
+            addCommentToGrid(newCommentData);
+            
+            // Guardar en localStorage
+            saveComments();
+            
+            // Limpiar formulario
+            document.getElementById('userName').value = '';
+            document.getElementById('userComment').value = '';
+            selectedRating = 0;
+            updateStars();
+            charCount.textContent = '0 / 300 caracteres';
+            
+            showMessage('¡Comentario publicado con éxito!', 'success');
+        });
+        
+        function showMessage(message, type = 'error') {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: ${type === 'success' ? 'linear-gradient(45deg, #4ecdc4, #45b7d1)' : 'linear-gradient(45deg, #ff6b6b, #f9ca24)'};
+                color: white;
+                border-radius: 10px;
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideInRight 0.3s ease-out;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            `;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Agregar animaciones CSS adicionales
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(30px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Agregar funcionalidad de like a los comentarios existentes
+        function setupExistingLikes() {
+            document.querySelectorAll('.user-comment-card').forEach(card => {
+                const likeBtn = card.querySelector('.like-btn');
+                if (!likeBtn) return;
+                
+                // Generar ID único para comentarios existentes
+                const commentId = card.getAttribute('data-comment-id') || 
+                    'existing-' + card.querySelector('.user-name').textContent + '-' + card.querySelector('.comment-date').textContent;
+                
+                card.setAttribute('data-comment-id', commentId);
+                
+                let likes = parseInt(likeBtn.textContent.match(/\d+/)[0]);
+                let isLiked = false;
+                
+                // Verificar si ya se le dio like a este comentario
+                const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+                if (likedComments[commentId]) {
+                    isLiked = true;
+                    likeBtn.setAttribute('data-liked', 'true');
+                    likeBtn.style.color = '#ff6b6b';
+                }
+                
+                likeBtn.addEventListener('click', function() {
+                    if (!isLiked) {
+                        // Dar like
+                        likes++;
+                        isLiked = true;
+                        this.setAttribute('data-liked', 'true');
+                        this.style.color = '#ff6b6b';
+                        this.style.transform = 'scale(1.1)';
+                        
+                        // Guardar que se le dio like
+                        const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+                        likedComments[commentId] = true;
+                        localStorage.setItem('likedComments', JSON.stringify(likedComments));
+                    } else {
+                        // Quitar like
+                        likes--;
+                        isLiked = false;
+                        this.setAttribute('data-liked', 'false');
+                        this.style.color = '#b0b0b0';
+                        this.style.transform = 'scale(0.9)';
+                        
+                        // Eliminar del registro de likes
+                        const likedComments = JSON.parse(localStorage.getItem('likedComments') || '{}');
+                        delete likedComments[commentId];
+                        localStorage.setItem('likedComments', JSON.stringify(likedComments));
+                    }
+                    
+                    this.textContent = `👍 ${likes}`;
+                    
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                    
+                    // Guardar cambios en localStorage
+                    saveComments();
+                });
+            });
+        }
+        
+        // Inicializar carga de comentarios guardados
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedComments();
+            setupExistingLikes();
+        });
+        
+        // Sistema de cambio de color según el scroll - desactivado
+        // Los colores ahora son fijos y oscuros en toda la página
+        
+        // Efecto parallax simple
+        function updateParallax() {
+            const scrollPosition = window.scrollY;
+            const parallaxElements = document.querySelectorAll('.background-text .floating-chapter, .comments-section .floating-comment');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.2 + (index * 0.03);
+                const yPos = -(scrollPosition * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+        
+        // Parallax con throttling
+        let parallaxTimeout;
+        window.addEventListener('scroll', function() {
+            clearTimeout(parallaxTimeout);
+            parallaxTimeout = setTimeout(updateParallax, 50);
+        }, { passive: true });
+        
+        // Inicializar parallax
+        updateParallax();
+    </script>
+</body>
+</html>
